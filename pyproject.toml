@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "espr-battery-dpp-validator"
+version = "0.1.0"
+description = "EU ESPR & Battery Regulation (EU 2023/1542) Digital Product Passport JSON-LD, GS1 Digital Link URI, Carbon Footprint Class, and Recycled-Content Validator"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+requires-python = ">=3.11"
+keywords = [
+  "espr",
+  "battery-passport",
+  "dpp",
+  "eu-2023-1542",
+  "gs1-digital-link",
+  "json-ld",
+  "carbon-footprint",
+  "recycled-content"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+espr-battery-dpp-validator = "espr_battery_dpp_validator.cli:main"
+espr-battery-dpp-validator-mcp = "espr_battery_dpp_validator.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+espr_battery_dpp_validator = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true

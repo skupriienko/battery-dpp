@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "espr-battery-dpp-validator"
-version = "0.1.0"
-description = "EU ESPR & Battery Regulation (EU 2023/1542) Digital Product Passport JSON-LD, GS1 Digital Link URI, Carbon Footprint Class, and Recycled-Content Validator"
+name = "battery-dpp"
+version = "0.1.1"
+description = "Prevent EU Battery Regulation (2023/1542) market-access blocks. Validates Digital Product Passport JSON-LD, GS1 Digital Link QR payloads, carbon footprint classes, and recycled-content thresholds."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -36,14 +36,14 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-espr-battery-dpp-validator = "espr_battery_dpp_validator.cli:main"
-espr-battery-dpp-validator-mcp = "espr_battery_dpp_validator.mcp_server:main"
+battery-dpp = "battery_dpp.cli:main"
+battery-dpp-mcp = "battery_dpp.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-espr_battery_dpp_validator = ["py.typed"]
+battery_dpp = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -60,3 +60,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.11"
 strict = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/battery_dpp"]
+tests_dir = ["tests"]

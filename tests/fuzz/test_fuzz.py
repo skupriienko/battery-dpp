@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 import random
 
-from espr_battery_dpp_validator import resolve_qr_payload, validate_dpp_jsonld, validate_gtin
-from espr_battery_dpp_validator.mcp_server import MAX_FRAME_BYTES, handle_request
+from battery_dpp import resolve_qr_payload, validate_dpp_jsonld, validate_gtin
+from battery_dpp.mcp_server import MAX_FRAME_BYTES, handle_request
 
 
 def test_fuzz_malformed_gtins_never_raise() -> None:

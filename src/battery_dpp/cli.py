@@ -1,4 +1,4 @@
-"""CLI entrypoint for espr-battery-dpp-validator."""
+"""CLI entrypoint for battery-dpp."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from .license_guard import check_license
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="espr-battery-dpp-validator",
+        prog="battery-dpp",
         description="EU ESPR & Battery Regulation Digital Product Passport Validator",
     )
     sub = parser.add_subparsers(dest="command", required=True)

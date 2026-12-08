@@ -7,7 +7,7 @@ import hmac
 
 import pytest
 
-from espr_battery_dpp_validator import (
+from battery_dpp import (
     check_carbon_footprint,
     check_license,
     check_recycled_content,

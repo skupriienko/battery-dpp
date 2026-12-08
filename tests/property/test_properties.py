@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from espr_battery_dpp_validator import (
+from battery_dpp import (
     RECYCLED_THRESHOLDS,
     check_recycled_content,
     validate_dpp_jsonld,

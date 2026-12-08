@@ -1,4 +1,4 @@
-"""Open-core dual-contour license guard for espr-battery-dpp-validator."""
+"""Open-core dual-contour license guard for battery-dpp."""
 
 from __future__ import annotations
 

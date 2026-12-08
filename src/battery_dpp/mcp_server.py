@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for espr-battery-dpp-validator."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for battery-dpp."""
 
 from __future__ import annotations
 
@@ -151,7 +151,7 @@ def handle_request(raw_line: str) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "espr-battery-dpp-validator-mcp",
+                    "name": "battery-dpp-mcp",
                     "version": __version__,
                 },
             },
@@ -207,7 +207,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entrypoint for espr-battery-dpp-validator-mcp."""
+    """Entrypoint for battery-dpp-mcp."""
     return serve_stdio()
 
 

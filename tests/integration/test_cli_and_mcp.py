@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from espr_battery_dpp_validator.cli import main as cli_main
-from espr_battery_dpp_validator.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from battery_dpp.cli import main as cli_main
+from battery_dpp.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

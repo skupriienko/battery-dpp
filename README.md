@@ -1,17 +1,47 @@
-# espr-battery-dpp-validator
+# `battery-dpp`
 
-Deterministic **EU ESPR (EU 2024/1781) & EU Battery Regulation (EU 2023/1542)** Digital Product Passport Validator:
-- **GS1 Digital Link URI & QR Resolver**: Parses `https://<host>/01/<GTIN-14>/21/<serial>`, validates HTTPS and GS1 Mod-10 check digits, and extracts GTIN/batch/serial identifiers.
-- **Carbon Footprint Performance Class Gate (Art. 7)**: Validates `EV`, `LMT`, and `INDUSTRIAL` (> 2 kWh) carbon footprint intensity (`kg CO2e/kWh`) and performance class (`A`–`E`).
-- **Recycled-Content Threshold Gate (Art. 8)**: Enforces EU 2031 (`Co >= 16%`, `Pb >= 85%`, `Li >= 6%`, `Ni >= 6%`) and EU 2036 (`Co >= 26%`, `Pb >= 85%`, `Li >= 12%`, `Ni >= 15%`) recycled-content targets.
-- **JSON-LD Battery Passport Gate**: Validates `@context`, `@type`, `batteryCategory`, `manufacturer`, `carbonFootprint`, `recycledContent`, and emits a canonical SHA-256 `passport_digest`.
-- **MCP 2026-07-28 Stdio Server**: `espr-battery-dpp-validator-mcp` exposing 5 JSON-RPC 2.0 tools with a 4 MiB frame guard.
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-## Quick Start
+**EU ESPR Battery Digital Product Passport Gate** — Prevent EU Battery Regulation (2023/1542) market-access blocks. Validates Digital Product Passport JSON-LD, GS1 Digital Link QR payloads, carbon footprint classes, and recycled-content thresholds.
+
+## Why This Exists
+
+EV and industrial battery OEMs risk EU customs holds and market-surveillance fines when Digital Product Passport JSON-LD payloads miss mandatory carbon-footprint classes, recycled-content thresholds, or valid GS1 Digital Link URIs. Fixing passport schemas after QR printing is expensive.
+
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-PYTHONPATH=src python -m espr_battery_dpp_validator.cli resolve-qr \
-  --uri "https://id.gs1.org/01/09506000134352/21/BAT-2026-001"
-
-PYTHONPATH=src pytest -W error
+pip install -e .
+battery-dpp check-license --json
+python examples/quickstart.py
 ```
+
+Key capabilities:
+
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`battery-dpp-mcp`):** Exposes deterministic validation tools over stdio MCP.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/battery_dpp/__init__.py`: Public Python API (16 exported symbols).
+- `src/battery_dpp/cli.py`: CLI entrypoint supporting `resolve-qr, check-recycled, check-carbon, validate-dpp, check-license` subcommands.
+- `src/battery_dpp/mcp_server.py`: Stdio MCP server entrypoint (`battery-dpp-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not an EU DPP Registry Server:** Validates passport payloads and QR links locally; it does not host or register records with EU authorities.
+- **Not an LCA Carbon Calculator:** Verifies declared carbon footprint values and performance classes rather than computing lifecycle emissions.
+- **Not a Hardware QR Printer:** Generates and checks GS1 Digital Link strings without driving label hardware.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
